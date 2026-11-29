@@ -91,11 +91,11 @@ describe("each app should have a valid docker-compose.yml", async () => {
   }
 });
 
-describe("each app should bump updated_at on change (Runtipi update detection)", async () => {
+describe("each app should keep tipi_version/updated_at fresh (Runtipi-Update-Erkennung laeuft ueber tipi_version)", async () => {
   const apps = await getApps()
 
   for (const app of apps) {
-    test(`app ${app}: updated_at ist aktuell (>= letzter Commit der config.json, nicht in der Zukunft)`, async () => {
+    test(`app ${app}: updated_at ist aktuell (>= letzter Commit der config.json, nicht in der Zukunft) und tipi_version ist positiver Integer`, async () => {
       const fileContent = await getFile(app, 'config.json')
       const parsed = JSON.parse(fileContent || '{}')
 
@@ -103,6 +103,12 @@ describe("each app should bump updated_at on change (Runtipi update detection)",
       expect(Number.isFinite(parsed.updated_at)).toBe(true)
       expect(parsed.updated_at).toBeLessThanOrEqual(Date.now())
       expect(parsed.updated_at).toBeGreaterThanOrEqual(parsed.created_at ?? 0)
+
+      // Runtipi-Update-Erkennung laeuft ueber tipi_version: installiert wird app.version = tipi_version,
+      // das Update-Badge erscheint, wenn store-tipi_version > installiert. Deshalb MUSS tipi_version bei
+      // jeder Aenderung mit gebumpt werden (scripts/update-config.ts macht tipi_version+1 automatisch).
+      expect(Number.isInteger(parsed.tipi_version)).toBe(true)
+      expect(parsed.tipi_version).toBeGreaterThanOrEqual(1)
 
       // updated_at muss mindestens so neu sein wie der letzte Commit, der die Versions-Zeile
       // der config.json geaendert hat (-G pickt nur Diff-Hunks mit '"version": "...')

@@ -37,6 +37,16 @@ For detailed instructions on creating your own app store, please refer to the of
 | fox_netmap | Interaktive Netzwerkkarte des Heimnetzes |
 | languagetool, whoami, filezilla, jlesage-firefox, psitransfer | diverse |
 
+## App-Version bumpen (wichtig für Runtipi)
+
+Runtipi erkennt Updates **nicht** über `version` oder `updated_at`, sondern über **`tipi_version`**: Beim Installieren wird `app.version = config.tipi_version` gespeichert, und das Update-Badge erscheint, wenn die `tipi_version` im Store höher ist als die installierte. Deshalb bei **jeder** Änderung an `apps/<id>/config.json` das repo-eigene Skript verwenden:
+
+```bash
+bun scripts/update-config.ts apps/<id>/config.json <version>
+```
+
+Das setzt `tipi_version` +1, `version` und `updated_at` (jetzt) — genau das, was Runtipi braucht. Danach `bun test` laufen lassen (CI-Guard in `__tests__/apps.test.ts` prüft u. a., dass `updated_at` nicht älter ist als der letzte Commit, der die Versions-Zeile geändert hat, und dass `tipi_version` ein positiver Integer ist).
+
 ## Betrieb & Troubleshooting (Runtipi-Host)
 
 - [Fehleranalyse runtipi-Logs 2026-11](docs/runtipi-betrieb/logfehler-2026-11.md) — stale ACME-Zertifikate (NXDOMAIN), `middleware "runtipi@docker" does not exist` (sshwifty-migrated), ACME-Scan-Token (harmlos)
