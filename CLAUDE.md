@@ -22,6 +22,8 @@ Session-Brief (`AGENT-UEBERGABE.md`).
 
 - Kein Merge, kein Tag, kein Release auf `main`. Push nur auf `vibe/<kurz-slug>` mit Draft-PR, Kai
   merged im UI.
+- Branches löscht der Agent nie, auch nicht den eigenen Arbeits-Branch. Kai löscht ihn nach dem
+  Merge im UI. Bestehende Branches werden nicht umgeschrieben (kein Force-Push).
 - Keine echten Daten oder echten Netze committen. Nur Platzhalter.
 - Keine Versions- oder Image-Pin-Änderungen an Apps ohne Anweisung von Kai (Release-Flow).
 - `git add -A` und `git add .` sind verboten, Pfade einzeln stagen.
