@@ -19,7 +19,7 @@
     "arm64"
   ],
   "created_at": 1795438196971,
-  "updated_at": 1795978631127,
+  "updated_at": 1795982342526,
   "dynamic_config": true,
   "min_tipi_version": "4.7.0",
   "$schema": "../app-info-schema.json",
