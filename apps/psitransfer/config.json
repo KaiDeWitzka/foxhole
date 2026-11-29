@@ -20,7 +20,7 @@
     "arm64"
   ],
   "created_at": 1792823943000,
-  "updated_at": 1794308253100,
+  "updated_at": 1795936289957,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0",
   "form_fields": [
