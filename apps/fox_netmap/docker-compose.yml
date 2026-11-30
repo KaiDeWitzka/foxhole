@@ -68,7 +68,7 @@ x-netz-env: &netz-env
 
 services:
   netmap:
-    image: ghcr.io/kaidewitzka/fox_netmap:1.9.2@sha256:2cdd38eb46ecb767c84068be29f9ce77751d0f395c677dfca5282efa4e60ca25
+    image: ghcr.io/kaidewitzka/fox_netmap:1.9.4@sha256:703859f2915bf2e5a9a1f332bfc90ec16f32b91c37ea5cf3db465f9c1aca37f3
     init: true # SIGTERM sauber an den Prozess weiterreichen
     restart: unless-stopped
     environment: *netz-env
@@ -85,7 +85,7 @@ services:
       internal_port: 8399
 
   netmap-scanner:
-    image: ghcr.io/kaidewitzka/fox_netmap:1.9.2@sha256:2cdd38eb46ecb767c84068be29f9ce77751d0f395c677dfca5282efa4e60ca25
+    image: ghcr.io/kaidewitzka/fox_netmap:1.9.4@sha256:703859f2915bf2e5a9a1f332bfc90ec16f32b91c37ea5cf3db465f9c1aca37f3
     init: true
     restart: unless-stopped
     command: ["scanner"]
