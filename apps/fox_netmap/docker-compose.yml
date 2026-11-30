@@ -1,7 +1,7 @@
 # fox_netmap als RunTipi-App (Test-Repo fox_tmp).
 # Zwei Dienste aus dem selben Image (ghcr.io/kaidewitzka/fox_netmap, per Tag+Digest gepinnt):
 #   - netmap          Web-UI, Runtipi mappt den App-Port (config.json "port") auf internal_port 8399
-#   - netmap-scanner  zyklischer Scanner, braucht host-Netzwerk + NET_RAW (ping), um das LAN zu sehen
+#   - netmap-scanner  zyklischer Scanner, braucht host-Netzwerk + NET_RAW (ping, arping), um das LAN zu sehen
 # Haertung wie upstream (fox_netmap >= v1.5.0): read_only, tmpfs /tmp, Web ohne Capabilities und mit
 # no-new-privileges; der Entrypoint im Image startet beide als UID 10001 undraeumt alle Capabilities
 # bis auf NET_RAW (Scanner) ab. Zum Testen eines noch nicht releasten Branches das Image auf
@@ -68,7 +68,7 @@ x-netz-env: &netz-env
 
 services:
   netmap:
-    image: ghcr.io/kaidewitzka/fox_netmap:1.9.6@sha256:42c51aea3c7ad2e8607f74a23f56245e4fa852cf881d62fe0a11cec774a010af
+    image: ghcr.io/kaidewitzka/fox_netmap:1.9.7@sha256:f089475d2d59fc9e952133146c617e83d7da6231929a497cb0c17980c5451f47
     init: true # SIGTERM sauber an den Prozess weiterreichen
     restart: unless-stopped
     environment: *netz-env
@@ -85,13 +85,13 @@ services:
       internal_port: 8399
 
   netmap-scanner:
-    image: ghcr.io/kaidewitzka/fox_netmap:1.9.6@sha256:42c51aea3c7ad2e8607f74a23f56245e4fa852cf881d62fe0a11cec774a010af
+    image: ghcr.io/kaidewitzka/fox_netmap:1.9.7@sha256:f089475d2d59fc9e952133146c617e83d7da6231929a497cb0c17980c5451f47
     init: true
     restart: unless-stopped
     command: ["scanner"]
     # Host-Netzwerk, damit ARP/NDP/TR-064/SNMP das echte LAN erreichen
     network_mode: host
-    # NET_RAW fuer ping (ICMP) — im Image per setcap als Datei-Capability auf /bin/ping.
+    # NET_RAW fuer ping (ICMP) und arping (MAC-Konflikte, ab 1.9.7) — im Image per setcap als Datei-Capability.
     # Absichtlich KEIN no-new-privileges hier: das wuerde die Datei-Capability wirkungslos machen.
     cap_add:
       - NET_RAW
