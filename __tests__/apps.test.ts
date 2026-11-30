@@ -95,7 +95,7 @@ describe("each app should keep tipi_version/updated_at fresh (Runtipi-Update-Erk
   const apps = await getApps()
 
   for (const app of apps) {
-    test(`app ${app}: updated_at ist aktuell (>= letzter Commit der config.json, nicht in der Zukunft) und tipi_version ist positiver Integer`, async () => {
+    test(`app ${app}: updated_at ist aktuell (mit Versions-Commit gebumpt oder zeitnah, nicht in der Zukunft) und tipi_version ist positiver Integer`, async () => {
       const fileContent = await getFile(app, 'config.json')
       const parsed = JSON.parse(fileContent || '{}')
 
@@ -110,17 +110,33 @@ describe("each app should keep tipi_version/updated_at fresh (Runtipi-Update-Erk
       expect(Number.isInteger(parsed.tipi_version)).toBe(true)
       expect(parsed.tipi_version).toBeGreaterThanOrEqual(1)
 
-      // updated_at muss mindestens so neu sein wie der letzte Commit, der die Versions-Zeile
-      // der config.json geaendert hat (-G pickt nur Diff-Hunks mit '"version": "...')
-      let lastCommitMs: number | null = null
+      // updated_at muss mit jedem Versions-Bump gesetzt werden. Referenz: letzter Commit, der die
+      // Versions-Zeile geaendert hat (-G pickt nur Diff-Hunks mit '"version": "'). OK, wenn
+      // derselbe Commit auch die updated_at-Zeile geaendert hat (scripts/update-config.ts bumpt
+      // beides zusammen; Squash-Merges auf main setzen die Commit-Zeit auf den Merge-Zeitpunkt,
+      // deshalb reicht ein reiner Zeitvergleich nicht) ODER updated_at zeitnah zum Versions-Commit
+      // liegt (Toleranz COMMIT_GRACE_MS fuer write->commit-Latenz auf dem PR-Branch).
+      const COMMIT_GRACE_MS = 10 * 60 * 1000
+      let lastVersionCommit: { hash: string; ms: number } | null = null
       try {
-        const out = execSync(`git log -1 --format=%ct -G'"version": "' -- apps/${app}/config.json`, { encoding: 'utf-8' }).trim()
-        if (out) lastCommitMs = Number(out) * 1000
+        const out = execSync(`git log -1 --format='%H %ct' -G'"version": "' -- apps/${app}/config.json`, { encoding: 'utf-8' }).trim()
+        if (out) {
+          const [hash, ct] = out.split(' ')
+          lastVersionCommit = { hash, ms: Number(ct) * 1000 }
+        }
       } catch {
-        lastCommitMs = null // kein git-History (z. B. shallow clone) -> nur Basis-Checks oben
+        lastVersionCommit = null // kein git-History (z. B. shallow clone) -> nur Basis-Checks oben
       }
-      if (lastCommitMs !== null) {
-        expect(parsed.updated_at).toBeGreaterThanOrEqual(lastCommitMs)
+      if (lastVersionCommit !== null) {
+        let lastUpdatedAtCommit = ''
+        try {
+          lastUpdatedAtCommit = execSync(`git log -1 --format=%H -G'"updated_at"' -- apps/${app}/config.json`, { encoding: 'utf-8' }).trim()
+        } catch {
+          lastUpdatedAtCommit = ''
+        }
+        const sameCommitBumpedUpdatedAt = lastUpdatedAtCommit === lastVersionCommit.hash
+        const freshEnough = parsed.updated_at >= lastVersionCommit.ms - COMMIT_GRACE_MS
+        expect(sameCommitBumpedUpdatedAt || freshEnough).toBe(true)
       }
     })
   }

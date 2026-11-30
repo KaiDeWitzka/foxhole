@@ -5,7 +5,7 @@ const packageFile = process.argv[2];
 const newVersion = process.argv[3];
 
 type AppConfig = {
-  tipi_version: string;
+  tipi_version: number;
   version: string;
   updated_at: number;
 };
@@ -22,7 +22,8 @@ const updateAppConfig = async (packageFile: string, newVersion: string) => {
     configParsed.version = newVersion;
     configParsed.updated_at = new Date().getTime();
 
-    await fs.writeFile(configPath, JSON.stringify(configParsed, null, 2));
+    // trailing newline beibehalten (sonst diff-noise gegen main)
+    await fs.writeFile(configPath, JSON.stringify(configParsed, null, 2) + "\n");
   } catch (e) {
     console.error(`Failed to update app config, error: ${e}`);
   }
