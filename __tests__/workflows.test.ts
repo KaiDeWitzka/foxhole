@@ -17,4 +17,15 @@ describe("Workflows begrenzen GITHUB_TOKEN-Rechte", () => {
       expect(/^permissions:/m.test(src)).toBe(true)
     })
   }
+
+  for (const wf of workflows) {
+    test(`${wf}: alle Actions per Commit-SHA gepinnt (wie gitleaks.yml)`, () => {
+      const src = fs.readFileSync(path.join(dir, wf), "utf-8")
+      const uses = [...src.matchAll(/^\s*(?:-\s*)?uses:\s*(\S+)/gm)].map((m) => m[1])
+      for (const u of uses) {
+        expect(u).toMatch(/^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/)
+      }
+    })
+  }
 })
+

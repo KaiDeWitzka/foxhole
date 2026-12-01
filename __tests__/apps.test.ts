@@ -4,7 +4,7 @@ import { fromError } from 'zod-validation-error';
 import fs from 'node:fs'
 import path from 'node:path'
 import { type } from "arktype";
-import { updatedAtFreshForVersion } from "./lib/freshness"
+import { tipiBumpedForImageChange, updatedAtFreshForVersion } from "./lib/freshness"
 
 const getApps = async () => {
   const appsDir = await fs.promises.readdir(path.join(process.cwd(), 'apps'))
@@ -118,6 +118,12 @@ describe("each app should keep tipi_version/updated_at fresh (Runtipi-Update-Erk
       const fresh = updatedAtFreshForVersion(process.cwd(), `apps/${app}/config.json`, parsed.updated_at)
       if (fresh !== null) {
         expect(fresh).toBe(true)
+      }
+
+      // Jede Image-Aenderung (auch reines Digest-Update durch Renovate) braucht einen tipi_version-Bump.
+      const tipiOk = tipiBumpedForImageChange(process.cwd(), app)
+      if (tipiOk !== null) {
+        expect(tipiOk).toBe(true)
       }
     })
   }
