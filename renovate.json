@@ -60,6 +60,13 @@
         "redis"
       ],
       "enabled": false
+    },
+    {
+      "description": "fox_netmap wird ueber den Release-Ablauf aktualisiert (scripts/update-config.ts, Digest-Pin), nicht ueber Renovate",
+      "matchPackageNames": [
+        "ghcr.io/kaidewitzka/fox_netmap"
+      ],
+      "enabled": false
     }
   ],
   "postUpgradeTasks": {
