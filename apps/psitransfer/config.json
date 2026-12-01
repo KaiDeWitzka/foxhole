@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "psitransfer",
   "description": "PsiTransfer is a simple open source self-hosted file sharing solution. It's an alternative to paid services like Dropbox and WeTransfer. Features include no accounts or logins required, mobile friendly responsive interface, support for many and very big files with resumable uploads and downloads, expiring upload buckets, one-time downloads, password protected downloads, and admin dashboard.",
-  "tipi_version": 2,
-  "version": "v2.4.4",
+  "tipi_version": 3,
+  "version": "v2.4.6",
   "categories": [
     "utilities"
   ],
@@ -20,7 +20,7 @@
     "arm64"
   ],
   "created_at": 1792823943000,
-  "updated_at": 1795936289957,
+  "updated_at": 1796149238839,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0",
   "form_fields": [
