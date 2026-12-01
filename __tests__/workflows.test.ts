@@ -1,0 +1,20 @@
+import { expect, test, describe } from "bun:test"
+import fs from "node:fs"
+import path from "node:path"
+
+// CodeQL actions/missing-workflow-permissions (Alert #1): jeder Workflow muss die Rechte des
+// GITHUB_TOKEN ausdruecklich begrenzen, ein top-level "permissions:"-Block ist Pflicht.
+const dir = path.join(process.cwd(), ".github", "workflows")
+const workflows = fs.readdirSync(dir).filter((f) => /\.ya?ml$/.test(f))
+
+describe("Workflows begrenzen GITHUB_TOKEN-Rechte", () => {
+  test("es gibt Workflows", () => {
+    expect(workflows.length).toBeGreaterThan(0)
+  })
+  for (const wf of workflows) {
+    test(`${wf}: hat einen top-level permissions-Block`, () => {
+      const src = fs.readFileSync(path.join(dir, wf), "utf-8")
+      expect(/^permissions:/m.test(src)).toBe(true)
+    })
+  }
+})

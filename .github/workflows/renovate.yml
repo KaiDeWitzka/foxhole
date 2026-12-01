@@ -15,6 +15,12 @@ on:
   schedule:
     - cron: 0 2 * * *
 
+# Entspricht dem heutigen Repo-Standard (Token-Log: "Contents: read"). Damit Renovate PRs und
+# das Dependency-Dashboard anlegen kann, braucht es mehr Rechte oder eine GitHub-App; das ist eine
+# eigene Entscheidung von Kai.
+permissions:
+  contents: read
+
 jobs:
   renovate:
     runs-on: ubuntu-latest
