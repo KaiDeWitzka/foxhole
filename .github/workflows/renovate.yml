@@ -15,9 +15,7 @@ on:
   schedule:
     - cron: 0 2 * * *
 
-# Entspricht dem heutigen Repo-Standard (Token-Log: "Contents: read"). Damit Renovate PRs und
-# das Dependency-Dashboard anlegen kann, braucht es mehr Rechte oder eine GitHub-App; das ist eine
-# eigene Entscheidung von Kai.
+# GITHUB_TOKEN braucht hier nur Lesen (Checkout). Renovate selbst schreibt mit RENOVATE_TOKEN.
 permissions:
   contents: read
 
@@ -48,4 +46,12 @@ jobs:
         run: bun install -g renovate@40
 
       - name: Run renovate
-        run: LOG_LEVEL=${{ github.event.inputs.log_level || 'INFO' }} renovate --token ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }}
+        env:
+          # Fine-grained PAT nur fuer foxhole (Contents/Issues/Pull requests RW, Dependabot alerts R).
+          # Nicht GITHUB_TOKEN: damit erstellte PRs starten keine Workflows, test bliebe aus.
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          LOG_LEVEL: ${{ github.event.inputs.log_level || 'INFO' }}
+          # Nur die zwei Befehle aus renovate.json/postUpgradeTasks (tipi_version-Bump + Tests).
+          # Option allowedCommands (renovate@40.62 geprueft, frueher allowedPostUpgradeCommands).
+          RENOVATE_ALLOWED_COMMANDS: '["^bun \\./scripts/update-config\\.ts apps/[A-Za-z0-9._-]+/docker-compose\\.yml [A-Za-z0-9._+-]+$", "^bun install && bun run test$"]'
+        run: renovate "$GITHUB_REPOSITORY"
