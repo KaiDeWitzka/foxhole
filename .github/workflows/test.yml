@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Nur lesen: Tests brauchen keinen Schreibzugriff (CodeQL Alert #1).
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
