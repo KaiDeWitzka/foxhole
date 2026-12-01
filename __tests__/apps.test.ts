@@ -4,7 +4,7 @@ import { fromError } from 'zod-validation-error';
 import fs from 'node:fs'
 import path from 'node:path'
 import { type } from "arktype";
-import { execSync } from "node:child_process"
+import { updatedAtFreshForVersion } from "./lib/freshness"
 
 const getApps = async () => {
   const appsDir = await fs.promises.readdir(path.join(process.cwd(), 'apps'))
@@ -110,33 +110,14 @@ describe("each app should keep tipi_version/updated_at fresh (Runtipi-Update-Erk
       expect(Number.isInteger(parsed.tipi_version)).toBe(true)
       expect(parsed.tipi_version).toBeGreaterThanOrEqual(1)
 
-      // updated_at muss mit jedem Versions-Bump gesetzt werden. Referenz: letzter Commit, der die
-      // Versions-Zeile geaendert hat (-G pickt nur Diff-Hunks mit '"version": "'). OK, wenn
-      // derselbe Commit auch die updated_at-Zeile geaendert hat (scripts/update-config.ts bumpt
-      // beides zusammen; Squash-Merges auf main setzen die Commit-Zeit auf den Merge-Zeitpunkt,
-      // deshalb reicht ein reiner Zeitvergleich nicht) ODER updated_at zeitnah zum Versions-Commit
-      // liegt (Toleranz COMMIT_GRACE_MS fuer write->commit-Latenz auf dem PR-Branch).
-      const COMMIT_GRACE_MS = 10 * 60 * 1000
-      let lastVersionCommit: { hash: string; ms: number } | null = null
-      try {
-        const out = execSync(`git log -1 --format='%H %ct' -G'"version": "' -- apps/${app}/config.json`, { encoding: 'utf-8' }).trim()
-        if (out) {
-          const [hash, ct] = out.split(' ')
-          lastVersionCommit = { hash, ms: Number(ct) * 1000 }
-        }
-      } catch {
-        lastVersionCommit = null // kein git-History (z. B. shallow clone) -> nur Basis-Checks oben
-      }
-      if (lastVersionCommit !== null) {
-        let lastUpdatedAtCommit = ''
-        try {
-          lastUpdatedAtCommit = execSync(`git log -1 --format=%H -G'"updated_at"' -- apps/${app}/config.json`, { encoding: 'utf-8' }).trim()
-        } catch {
-          lastUpdatedAtCommit = ''
-        }
-        const sameCommitBumpedUpdatedAt = lastUpdatedAtCommit === lastVersionCommit.hash
-        const freshEnough = parsed.updated_at >= lastVersionCommit.ms - COMMIT_GRACE_MS
-        expect(sameCommitBumpedUpdatedAt || freshEnough).toBe(true)
+      // updated_at muss mit jedem Versions-Bump gesetzt werden (scripts/update-config.ts bumpt beides).
+      // OK, wenn der letzte Versions-Commit die updated_at-Zeile mitgeaendert hat oder updated_at
+      // zeitnah dazu liegt. Squash-Merges setzen die Commit-Zeit auf den Merge-Zeitpunkt, deshalb
+      // reicht ein reiner Zeitvergleich nicht. Logik und Regressionstest: __tests__/lib/freshness.ts,
+      // __tests__/freshness.test.ts (Fall #61/#62: zweiter Merge, der nur updated_at aendert).
+      const fresh = updatedAtFreshForVersion(process.cwd(), `apps/${app}/config.json`, parsed.updated_at)
+      if (fresh !== null) {
+        expect(fresh).toBe(true)
       }
     })
   }
