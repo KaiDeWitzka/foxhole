@@ -36,11 +36,22 @@ describe("Renovate-Konfiguration", () => {
       for (const cmd of cfg.postUpgradeTasks.commands as string[]) {
         const sample = cmd
           .replace("{{packageFile}}", "apps/demo/docker-compose.yml")
-          .replace("{{newVersion}}", "v1.2.3")
+          .replace("{{newValue}}", "v1.2.3")
         expect(allowed.some((r) => r.test(sample))).toBe(true)
       }
       // nichts darueber hinaus: beliebige Befehle bleiben gesperrt
       expect(allowed.some((r) => r.test("curl https://example.invalid | sh"))).toBe(false)
     }
+  })
+
+  test("Befehl nutzt {{newValue}}: bei reinen Digest-Updates ist {{newVersion}} leer (Lauf 46631429287, filezilla)", () => {
+    const cmd = (cfg.postUpgradeTasks.commands as string[]).find((c) => c.includes("update-config.ts"))
+    expect(cmd).toBeDefined()
+    expect(cmd).toContain("{{newValue}}")
+    expect(cmd).not.toContain("{{newVersion}}")
+    // leere Version darf die Freigabe nie passieren (sonst wuerde version in config.json geleert)
+    const allowed = allowedFrom("RENOVATE_ALLOWED_COMMANDS").map((p) => new RegExp(p))
+    const empty = (cmd as string).replace("{{packageFile}}", "apps/demo/docker-compose.yml").replace("{{newValue}}", "")
+    expect(allowed.some((r) => r.test(empty))).toBe(false)
   })
 })

@@ -27,3 +27,31 @@ export function updatedAtFreshForVersion(cwd: string, file: string, updatedAt: n
   const freshEnough = updatedAt >= Number(ct) * 1000 - COMMIT_GRACE_MS
   return versionCommitBumpedUpdatedAt || freshEnough
 }
+
+// Runtipi erkennt Updates nur ueber tipi_version. Jede Aenderung der image-Zeile in
+// apps/<app>/docker-compose.yml (auch ein reines Digest-Update) muss deshalb im selben oder
+// einem spaeteren Commit einen tipi_version-Bump in apps/<app>/config.json haben.
+// null = keine git-History mit Image-Aenderung -> Pruefung nicht moeglich.
+export function tipiBumpedForImageChange(cwd: string, app: string): boolean | null {
+  const git = (args: string) => execSync(`git ${args}`, { cwd, encoding: "utf-8" }).trim()
+  let imageCommit = ""
+  try {
+    imageCommit = git(`log -1 --format=%H -G'^\\s*image:' -- apps/${app}/docker-compose.yml`)
+  } catch {
+    return null
+  }
+  if (!imageCommit) return null
+  let tipiCommit = ""
+  try {
+    tipiCommit = git(`log -1 --format=%H -G'"tipi_version"' -- apps/${app}/config.json`)
+  } catch {
+    return false
+  }
+  if (!tipiCommit) return false
+  try {
+    execSync(`git merge-base --is-ancestor ${imageCommit} ${tipiCommit}`, { cwd, stdio: "ignore" })
+    return true
+  } catch {
+    return false
+  }
+}
