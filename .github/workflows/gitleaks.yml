@@ -1,0 +1,41 @@
+name: gitleaks
+
+# Secret-Scan der kompletten Git-History bei jedem Push/PR (gratis auf GitHub).
+# gitleaks-Binary aus gepinntem Release (v8.24.3) mit fest hinterlegtem SHA-256
+# (gleicher Stand wie fox_netmap). Erstlauf lokal 2026-12-01: 109 Commits, keine Funde.
+# False Positives bei Bedarf in .gitleaksignore eintragen (gibt es hier noch nicht).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # volle History scannen
+      - name: gitleaks v8.24.3 installieren (fest hinterlegte Checksumme)
+        run: |
+          set -eu
+          # Version und SHA256 gemeinsam aendern (Hash aus gitleaks_<V>_checksums.txt des Releases,
+          # gegen das Archiv geprueft). Fest hinterlegt, weil eine Checksumme aus derselben
+          # Release-Quelle nicht vor einem ausgetauschten Archiv schuetzt.
+          V=8.24.3
+          SHA256="9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c"
+          cd /tmp
+          # -f: HTTP-Fehler brechen ab, statt eine Fehlerseite still zu speichern
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${V}/gitleaks_${V}_linux_x64.tar.gz" \
+            -o "gitleaks_${V}_linux_x64.tar.gz"
+          [ -s "gitleaks_${V}_linux_x64.tar.gz" ] || { echo "FEHLER: gitleaks-Archiv leer"; exit 1; }
+          echo "${SHA256}  gitleaks_${V}_linux_x64.tar.gz" | sha256sum -c -
+          tar -xzf "gitleaks_${V}_linux_x64.tar.gz" gitleaks
+          sudo mv gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Secret-Scan (volle History)
+        run: gitleaks detect --source . --log-opts="--all" --redact --exit-code 1
