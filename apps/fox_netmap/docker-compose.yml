@@ -1,4 +1,4 @@
-# fox_netmap als RunTipi-App (Test-Repo fox_tmp).
+# fox_netmap als RunTipi-App (Store foxhole).
 # Zwei Dienste aus dem selben Image (ghcr.io/kaidewitzka/fox_netmap, per Tag+Digest gepinnt):
 #   - netmap          Web-UI, Runtipi mappt den App-Port (config.json "port") auf internal_port 8399
 #   - netmap-scanner  zyklischer Scanner, braucht host-Netzwerk + NET_RAW (ping, arping), um das LAN zu sehen
