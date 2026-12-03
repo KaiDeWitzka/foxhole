@@ -1,4 +1,4 @@
-# fox_netmap als RunTipi-App (Test-Repo fox_tmp).
+# fox_netmap als RunTipi-App (Store foxhole).
 # Zwei Dienste aus dem selben Image (ghcr.io/kaidewitzka/fox_netmap, per Tag+Digest gepinnt):
 #   - netmap          Web-UI, Runtipi mappt den App-Port (config.json "port") auf internal_port 8399
 #   - netmap-scanner  zyklischer Scanner, braucht host-Netzwerk + NET_RAW (ping, arping), um das LAN zu sehen
@@ -68,7 +68,7 @@ x-netz-env: &netz-env
 
 services:
   netmap:
-    image: ghcr.io/kaidewitzka/fox_netmap:2.0.1@sha256:618c0f054a17a79cd1dc67d2598b278c58d67116efedcb607fdd50daa5f5c664
+    image: ghcr.io/kaidewitzka/fox_netmap:2.0.2@sha256:e905d646e256983b13a8cefb3a7ceb28bfbf90175250bf43df0fcba2f503e672
     init: true # SIGTERM sauber an den Prozess weiterreichen
     restart: unless-stopped
     environment: *netz-env
@@ -85,7 +85,7 @@ services:
       internal_port: 8399
 
   netmap-scanner:
-    image: ghcr.io/kaidewitzka/fox_netmap:2.0.1@sha256:618c0f054a17a79cd1dc67d2598b278c58d67116efedcb607fdd50daa5f5c664
+    image: ghcr.io/kaidewitzka/fox_netmap:2.0.2@sha256:e905d646e256983b13a8cefb3a7ceb28bfbf90175250bf43df0fcba2f503e672
     init: true
     restart: unless-stopped
     command: ["scanner"]
