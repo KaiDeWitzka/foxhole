@@ -23,6 +23,7 @@ services:
     container_name: fox-orgtool
     restart: unless-stopped
     x-runtipi:
+      is_main: true
       internal_port: 8477
     environment: *orgt-env
     volumes:
@@ -40,3 +41,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+
+x-runtipi:
+  schema_version: 2
