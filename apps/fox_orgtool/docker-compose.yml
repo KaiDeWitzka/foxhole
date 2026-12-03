@@ -1,0 +1,42 @@
+# fox_orgtool als Runtipi-App (Store: foxhole). Image ghcr.io/kaidewitzka/fox_orgtool,
+# nach Release-Tag v1.0.0 gepinnt (Digest-Pin via release.yml ergänzen).
+x-orgt-env: &orgt-env
+  ORGT_DATA_DIR: /data
+  ORGT_HOST: 0.0.0.0
+  ORGT_PORT: "8477" # intern fix; Runtipi mappt den Host-Port darauf (x-runtipi.internal_port)
+  ORGT_AUTH_ENABLED: ${ORGT_AUTH_ENABLED:-true} # Login-Pflicht (D-64)
+  ORGT_AUTH_USER: ${ORGT_AUTH_USER:-admin}
+  ORGT_AUTH_PASS: ${ORGT_AUTH_PASS:-}
+  ORGT_LANG: ${ORGT_LANG:-de}
+  ORGT_THEME: ${ORGT_THEME:-auto}
+  ORGT_MAX_UPLOAD_MB: ${ORGT_MAX_UPLOAD_MB:-25}
+  ORGT_MAX_FILES_PER_REQUEST: ${ORGT_MAX_FILES_PER_REQUEST:-20}
+  ORGT_RETENTION_DAYS: ${ORGT_RETENTION_DAYS:-90}
+  ORGT_MAX_DOCUMENTS: ${ORGT_MAX_DOCUMENTS:-20}
+  ORGT_FORWARDED_ALLOW_IPS: ${ORGT_FORWARDED_ALLOW_IPS:-}
+  TZ: ${TZ:-Europe/Berlin}
+
+services:
+  orgtool:
+    init: true
+    image: ghcr.io/kaidewitzka/fox_orgtool:1.0.0
+    container_name: fox-orgtool
+    restart: unless-stopped
+    x-runtipi:
+      internal_port: 8477
+    environment: *orgt-env
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    # Härtung wie upstream: UID 10002, read_only, no-new-privileges (siehe docker/entrypoint.sh)
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-m", "app", "health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
