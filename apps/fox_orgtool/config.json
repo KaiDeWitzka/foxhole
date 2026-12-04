@@ -1,0 +1,78 @@
+{
+  "name": "fox_orgtool",
+  "id": "fox_orgtool",
+  "available": true,
+  "short_desc": "Organigramme aus JSON/TTL oder PDF publizieren: interaktive SVG-Karte, PDF/A-Export, Berichte, Freigabeprozess",
+  "author": "KaiDeWitzka",
+  "port": 8477,
+  "categories": [
+    "utilities"
+  ],
+  "description": "fox_orgtool erstellt aus JSON/TTL-Organigrammen (oder importiert sie aus PDF) interaktive SVG-Karten und druckfertige PDF/A-Dokumente (DIN A4-A0), mit Konsistenz-Bericht, Versionsvergleich, Suche, Kennzahlen, Freigabeprozess mit Rollen (admin/editor/view) und Pseudonymisierung. Login-Pflicht per Session (Startpasswort in initial-admin-password.txt oder ORGT_AUTH_PASS). Versionierte REST-API /api/v1 (lesend + ausgewählte Schreibzugriffe). Daten bleiben lokal im Volume. Haertung: unprivilegierter Container (UID 10002, read_only, no-new-privileges). Open Source (MIT): https://github.com/KaiDeWitzka/fox_orgtool",
+  "tipi_version": 5,
+  "version": "1.0.5",
+  "source": "https://github.com/KaiDeWitzka/fox_orgtool",
+  "website": "https://github.com/KaiDeWitzka/fox_orgtool",
+  "exposable": true,
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "created_at": 1796200000000,
+  "updated_at": 1796381275000,
+  "dynamic_config": true,
+  "min_tipi_version": "4.7.0",
+  "$schema": "../app-info-schema.json",
+  "form_fields": [
+    {
+      "type": "password",
+      "label": "Login-Passwort (admin)",
+      "hint": "leer lassen = zufälliges Startpasswort in initial-admin-password.txt im Daten-Volume (nicht im Log)",
+      "required": false,
+      "default": "",
+      "env_variable": "ORGT_AUTH_PASS"
+    },
+    {
+      "type": "text",
+      "label": "UI-Sprache",
+      "default": "de",
+      "required": false,
+      "env_variable": "ORGT_LANG"
+    },
+    {
+      "type": "text",
+      "label": "Theme",
+      "hint": "auto, hell oder dunkel",
+      "default": "auto",
+      "required": false,
+      "env_variable": "ORGT_THEME"
+    },
+    {
+      "type": "number",
+      "label": "Max. Upload-Größe (MB)",
+      "default": 25,
+      "min": 1,
+      "max": 1024,
+      "required": false,
+      "env_variable": "ORGT_MAX_UPLOAD_MB"
+    },
+    {
+      "type": "number",
+      "label": "Historie löschen nach (Tagen)",
+      "default": 90,
+      "min": 1,
+      "max": 3650,
+      "required": false,
+      "env_variable": "ORGT_RETENTION_DAYS"
+    },
+    {
+      "type": "number",
+      "label": "Max. Organigramme im Verlauf",
+      "default": 20,
+      "min": 1,
+      "max": 1000,
+      "required": false,
+      "env_variable": "ORGT_MAX_DOCUMENTS"
+    }
+  ]
+}
