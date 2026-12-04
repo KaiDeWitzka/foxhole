@@ -6,8 +6,8 @@
   "dynamic_config": true,
   "id": "jlesage-firefox",
   "description": "Firefox running in a Docker container. The GUI of the application is accessed through a modern web browser (no installation or configuration needed on the client side) or via any VNC client.",
-  "tipi_version": 2,
-  "version": "v26.09.1",
+  "tipi_version": 3,
+  "version": "v26.11.3",
   "categories": [
     "utilities"
   ],
@@ -20,7 +20,7 @@
     "arm64"
   ],
   "created_at": 1792823783000,
-  "updated_at": 1795936289957,
+  "updated_at": 1796254563783,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0",
   "form_fields": [
