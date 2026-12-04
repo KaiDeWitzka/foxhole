@@ -9,8 +9,8 @@
     "utilities"
   ],
   "description": "fox_orgtool erstellt aus JSON/TTL-Organigrammen (oder importiert sie aus PDF) interaktive SVG-Karten und druckfertige PDF/A-Dokumente (DIN A4-A0), mit Konsistenz-Bericht, Versionsvergleich, Suche, Kennzahlen, Freigabeprozess mit Rollen (admin/editor/view) und Pseudonymisierung. Login-Pflicht per Session (Startpasswort in initial-admin-password.txt oder ORGT_AUTH_PASS). Versionierte REST-API /api/v1 (lesend + ausgewählte Schreibzugriffe). Daten bleiben lokal im Volume. Haertung: unprivilegierter Container (UID 10002, read_only, no-new-privileges). Open Source (MIT): https://github.com/KaiDeWitzka/fox_orgtool",
-  "tipi_version": 6,
-  "version": "1.0.5",
+  "tipi_version": 7,
+  "version": "1.0.6",
   "source": "https://github.com/KaiDeWitzka/fox_orgtool",
   "website": "https://github.com/KaiDeWitzka/fox_orgtool",
   "exposable": true,
@@ -19,7 +19,7 @@
     "arm64"
   ],
   "created_at": 1796200000000,
-  "updated_at": 1796382795000,
+  "updated_at": 1796385552000,
   "dynamic_config": true,
   "min_tipi_version": "4.7.0",
   "$schema": "../app-info-schema.json",
