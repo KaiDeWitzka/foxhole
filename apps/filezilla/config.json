@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "filezilla",
   "description": "FileZilla Client is a fast and reliable cross-platform FTP, FTPS and SFTP client with lots of useful features and an intuitive graphical user interface. This image runs the desktop client in a web-based KasmVNC session.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "3.69.6",
   "categories": [
     "network",
@@ -21,7 +21,7 @@
     "arm64"
   ],
   "created_at": 1792823700000,
-  "updated_at": 1796125352530,
+  "updated_at": 1796464706890,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.7.0",
   "form_fields": [
