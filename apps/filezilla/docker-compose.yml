@@ -1,6 +1,6 @@
 services:
   filezilla:
-    image: linuxserver/filezilla:3.69.6@sha256:fd81eef02606c5a137e6ba6f1e3cdd25a6e739842b461939eec39b331409d473
+    image: linuxserver/filezilla:3.69.6@sha256:3a7b85bee5635957c64c7069820304920506fdcdd59194179475fdede82ff74e
     container_name: filezilla
     restart: unless-stopped
     # KasmVNC benötigt ausreichend Shared Memory
