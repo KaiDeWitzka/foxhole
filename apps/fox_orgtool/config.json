@@ -19,11 +19,7 @@
     "arm64"
   ],
   "created_at": 1796200000000,
-<<<<<<< HEAD
   "updated_at": 1796574212000,
-=======
-  "updated_at": 1796572622000,
->>>>>>> origin/vibe/store-orgtool-1.0.7-5bb74a
   "dynamic_config": true,
   "min_tipi_version": "4.7.0",
   "$schema": "../app-info-schema.json",
