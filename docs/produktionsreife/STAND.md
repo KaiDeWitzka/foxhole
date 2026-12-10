@@ -1,5 +1,6 @@
 # Kampagnenstand foxhole
 
+- **Stand:** 2026-12-06, `main` `9463d94` (#89 impeccable-Doku gemerged); fox_netmap **v2.3.0 released** (Tag auf f8edeec, Release-Run 47668439805 success, GHCR `2.3.0@sha256:a26efd84…`, SBOM + trivy-report am GitHub-Release); Store-Update auf `vibe/foxnetmap-2.3.0-0da5c5` (tipi_version 24, Digest-Pin) als Draft-PR
 - **Stand:** 2026-11-30, `main` `0a398a9`, Arbeits-Branch `vibe/updated-at-guard-688317`
 - **Nächste Welle:** startet erst nach Go von Kai und grünem Gate der aktuellen Welle
 - **Offene Fragen:** `checkliste.html` / `ARCHIV.md` existieren in foxhole noch nicht (aus coding_vorlage nur als Template übernommen) — anlegen?
