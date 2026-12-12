@@ -68,7 +68,7 @@ x-netz-env: &netz-env
 
 services:
   netmap:
-    image: ghcr.io/kaidewitzka/fox_netmap:2.8.0@sha256:514013fd05f06e30abea9789d432523832ceec6c3f6db465bf6ca40ea8e419c8
+    image: ghcr.io/kaidewitzka/fox_netmap:2.8.1@sha256:c412317d4be93d4f9115cc7fdd4fee2af08282098b5ba98944f7372cb541ea0b
     init: true # SIGTERM sauber an den Prozess weiterreichen
     restart: unless-stopped
     environment: *netz-env
@@ -85,10 +85,15 @@ services:
       internal_port: 8399
 
   netmap-scanner:
-    image: ghcr.io/kaidewitzka/fox_netmap:2.8.0@sha256:514013fd05f06e30abea9789d432523832ceec6c3f6db465bf6ca40ea8e419c8
+    image: ghcr.io/kaidewitzka/fox_netmap:2.8.1@sha256:c412317d4be93d4f9115cc7fdd4fee2af08282098b5ba98944f7372cb541ea0b
     init: true
     restart: unless-stopped
     command: ["scanner"]
+    # Ab 2.8.1: erst scannen, wenn die Weboberflaeche healthy ist (Healthcheck aus dem Image). Unter 2.8.0 brach
+    # die Oberflaeche nach einem Update beim Start mit "database is locked" ab, weil der erste Scan gleichzeitig lief.
+    depends_on:
+      netmap:
+        condition: service_healthy
     # Host-Netzwerk, damit ARP/NDP/TR-064/SNMP das echte LAN erreichen
     network_mode: host
     # NET_RAW fuer ping (ICMP) und arping (MAC-Konflikte, ab 1.9.7) — im Image per setcap als Datei-Capability.
