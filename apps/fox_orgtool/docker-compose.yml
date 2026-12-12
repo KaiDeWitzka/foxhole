@@ -19,7 +19,7 @@ x-orgt-env: &orgt-env
 services:
   orgtool:
     init: true
-    image: ghcr.io/kaidewitzka/fox_orgtool:1.1.2
+    image: ghcr.io/kaidewitzka/fox_orgtool:1.1.2@sha256:303170e2b2f787ead5ad76d442bfae07a5d8a00fa955e95fda75928553b254a1
     container_name: fox-orgtool
     restart: unless-stopped
     x-runtipi:
