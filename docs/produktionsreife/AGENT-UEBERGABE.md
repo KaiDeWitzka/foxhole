@@ -35,7 +35,11 @@
 4. Review-Runde bei verhaltensändernden Wellen: `docs/produktionsreife/review.md` (siehe UEBERGABE 9.6).
 5. Release nur auf Anweisung von Kai: Bump-PR → Kai merged → Tag `v<version>` → Release-Assets
    (SBOM, Trivy-Report) + Image-Digest verifizieren → Runtipi-Store nachziehen.
-6. Wellen starten erst nach Go von Kai.
+
+**Versionierung (SemVer, D-92 im fox_orgtool):** MAJOR bei bruchfester Änderung, MINOR bei neuen
+rückwärtskompatiblen Features, PATCH bei Fixes/Doku. Store-`version` und Image-Tag folgen der
+App-Version (z. B. fox_orgtool 1.2.0 nach W39–W46); `tipi_version` steigt bei jeder Store-Änderung
+(Freshness: Image- und Versions-Änderung im selben Commit). 6. Wellen starten erst nach Go von Kai.
 
 ## 5. Sandbox-Quirks
 
