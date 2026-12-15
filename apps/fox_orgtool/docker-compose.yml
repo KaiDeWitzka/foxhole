@@ -1,5 +1,5 @@
 # fox_orgtool als Runtipi-App (Store: foxhole). Image ghcr.io/kaidewitzka/fox_orgtool,
-# nach Release-Tag v1.1.4 gepinnt (Digest-Pin via release.yml nach dem Tag).
+# nach Release-Tag v1.2.0 gepinnt (Digest-Pin via release.yml nach dem Tag).
 x-orgt-env: &orgt-env
   ORGT_DATA_DIR: /data
   ORGT_HOST: 0.0.0.0
@@ -19,7 +19,7 @@ x-orgt-env: &orgt-env
 services:
   orgtool:
     init: true
-    image: ghcr.io/kaidewitzka/fox_orgtool:1.1.4@sha256:2825f0df97477f5d50de284c67a4d7b4c53eb83ee0e7da7df07d91e5c01aa749
+    image: ghcr.io/kaidewitzka/fox_orgtool:1.2.0
     container_name: fox-orgtool
     restart: unless-stopped
     x-runtipi:
