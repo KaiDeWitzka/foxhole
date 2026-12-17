@@ -1,11 +1,10 @@
 # Kampagnenstand foxhole
 
-- **Stand:** 2026-12-06, `main` `9463d94` (#89 impeccable-Doku gemerged); fox_netmap **v2.3.0 released** (Tag auf f8edeec, Release-Run 47668439805 success, GHCR `2.3.0@sha256:a26efd84…`, SBOM + trivy-report am GitHub-Release); Store-Update auf `vibe/foxnetmap-2.3.0-0da5c5` (tipi_version 24, Digest-Pin) als Draft-PR
-- **Stand:** 2026-11-30, `main` `0a398a9`, Arbeits-Branch `vibe/updated-at-guard-688317`
-- **Nächste Welle:** startet erst nach Go von Kai und grünem Gate der aktuellen Welle
-- **Offene Fragen:** `checkliste.html` / `ARCHIV.md` existieren in foxhole noch nicht (aus coding_vorlage nur als Template übernommen) — anlegen?
-- **Getroffene Entscheidungen:** CI-Guard (`__tests__/apps.test.ts`) vergleicht `updated_at` nicht mehr mit der rohen Commit-Zeit des letzten Versions-Zeilen-Commits, sondern akzeptiert: derselbe Commit hat auch die `updated_at`-Zeile geändert ODER `updated_at` liegt innerhalb von 10 min vor dem Versions-Commit. Damit sind write->commit-Latenz auf PR-Branches und Squash-Merges auf main (Commit-Zeit = Merge-Zeitpunkt) abgedeckt. Auslöser: main war nach Squash-Merge von #57 rot (Push-Run 46385118754), PRs #56/#57/#58 liefen wegen `updated_at` < Commit-Zeit rot.
-- **Fortsetzungsschritte:** Kai merged den PR zu `vibe/updated-at-guard-688317` im UI; danach main-Push-CI prüfen (sollte grün sein); PR #58 (fox_netmap 1.9.5) kann danach gemerged werden — dessen manueller `updated_at`-Fix ist dann redundant, schadet aber nicht.
+- **Stand:** 2026-12-17, `main` `eb8c30b` (README-Refresh #103 gemerged); main-CI grün (Test 48958769612, gitleaks 48958769577, CodeQL 48958769613); lokal `bun test` 61 pass / 0 fail
+- **Nächste Welle:** startet erst nach Go von Kai und grünem Gate der aktuellen Welle. Kandidat: Store-Update fox_orgtool auf v1.2.4 (upstream Release v1.2.4 vom 2026-12-16; Multi-Arch-Digest aus dem fox_orgtool-release.yml-Run, dann `bun scripts/update-config.ts apps/fox_orgtool/config.json 1.2.4` + Digest-Pin im compose, Draft-PR `vibe/fox-orgtool-1.2.4-688317`)
+- **Offene Fragen:** `checkliste.html`/`ARCHIV.md` in foxhole anlegen (bisher nur Templates)? Issue #88 (Renovate Dependency Dashboard) offen lassen oder schließen? `whoami` ohne Digest-Pin (`traefik/whoami:v1.12.0`) — Digest nachtragen?
+- **Getroffene Entscheidungen:** CI-Guard für `updated_at`/`tipi_version` robust gegen write→commit-Latenz und Squash-Merges: derselbe Versions-Commit muss `updated_at` mitbumpen ODER `updated_at` liegt ≤ 10 min vor dem Versions-Commit (seit #59, Logik + Regressionstests seit #64 in `__tests__/lib/freshness.ts` / `freshness.test.ts`); jede Image-Änderung (auch Renovate-Digest) braucht einen `tipi_version`-Bump; `scripts/update-config.ts` schreibt trailing newline; README führt keine harte Versionsliste (wäre sofort stale), sondern verweist auf die jeweilige `config.json`
+- **Fortsetzungsschritte:** Store-Updates und Renovate-Digest-PRs kommen als PRs rein, Kai merged im UI, `vibe/…`-Branches werden nach dem Merge gelöscht. Review-Runde 1 (review.md) ist mit #59 erledigt. Issue #88 ist nur das Renovate-Dashboard (informativ; Config-Migration-Checkbox gesetzt, Migrations-PR kommt automatisch)
 
 Ein frischer Kontext muss daraus weiterarbeiten können, ohne das Sitzungsprotokoll zu lesen
 (siehe UEBERGABE 9.8).
