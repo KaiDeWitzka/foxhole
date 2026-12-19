@@ -8,14 +8,14 @@
     "renovate"
   ],
   "enabledManagers": [
-    "regex"
+    "custom.regex"
   ],
   "automergeStrategy": "rebase",
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": [
-        "^apps/.*docker-compose\\.yml$"
+      "managerFilePatterns": [
+        "/^apps/.*docker-compose\\.yml$/"
       ],
       "matchStrings": [
         "image:\\s*[\"']?(?<depName>[^\\s:\"']+):(?<currentValue>[^@\\s\"']+)(?:@(?<currentDigest>sha256:[0-9a-f]{64}))?[\"']?"
@@ -25,8 +25,8 @@
     },
     {
       "customType": "regex",
-      "fileMatch": [
-        "^.*docker-compose\\.json$"
+      "managerFilePatterns": [
+        "/^.*docker-compose\\.json$/"
       ],
       "matchStrings": [
         "\"image\": \"(?<depName>.*?):(?<currentValue>.*?)\","
