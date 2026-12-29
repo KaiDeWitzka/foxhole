@@ -9,8 +9,8 @@
     "network"
   ],
   "description": "fox_netmap scannt dein lokales Netzwerk (ARP/NDP, optional TR-064 an der FRITZ!Box, SNMP) und zeigt alle Geraete als interaktive Karte und Tabelle: Kategorie, IP, IPv6, MAC, Hostname, Hersteller (OUI), offene Ports, 'Verbunden mit'. Suche/Filter, Zoom, Klick-Details, JSON/CSV/PDF-Export, persistente SQLite-Datenbank mit zyklischen Scans, VPN-Erkennung, Alarme (neue Geraete) per Webhook/Gotify/Ntfy, Login-Schutz, Einbettungs-Tokens. Laeuft als unprivilegierter Container (UID 10001, read_only, nur NET_RAW fuer ping). Open Source (MIT): https://github.com/KaiDeWitzka/fox_netmap",
-  "tipi_version": 32,
-  "version": "2.8.4",
+  "tipi_version": 33,
+  "version": "2.9.0",
   "source": "https://github.com/KaiDeWitzka/fox_netmap",
   "website": "https://github.com/KaiDeWitzka/fox_netmap",
   "exposable": true,
@@ -19,7 +19,7 @@
     "arm64"
   ],
   "created_at": 1795438196971,
-  "updated_at": 1798367043000,
+  "updated_at": 1798577434673,
   "dynamic_config": true,
   "min_tipi_version": "4.7.0",
   "$schema": "../app-info-schema.json",
@@ -207,6 +207,38 @@
       "default": false,
       "required": false,
       "env_variable": "NETZ_PVE_INSECURE_TLS"
+    },
+    {
+      "type": "boolean",
+      "label": "Kubernetes: API-Scan aktivieren (read-only)",
+      "hint": "Liest nodes, pods und services über die Kubernetes-API. Pods erscheinen unter ihrem Node. Default AUS; benötigt eine kubeconfig mit Bearer-Token, Client-Zertifikate werden nicht unterstützt.",
+      "default": false,
+      "required": false,
+      "env_variable": "NETZ_K8S_ENABLED"
+    },
+    {
+      "type": "text",
+      "label": "Kubernetes: kubeconfig-Pfad",
+      "hint": "Pfad im Container, z. B. /data/kubeconfig. Die Datei vorher im Daten-Volume unter data ablegen (Host: APP_DATA_DIR/data). Sie enthält Cluster-Zugangsdaten: nur eine read-only ServiceAccount-kubeconfig mit Bearer-Token verwenden und sicher aufbewahren.",
+      "default": "",
+      "required": false,
+      "env_variable": "NETZ_K8S_KUBECONFIG"
+    },
+    {
+      "type": "text",
+      "label": "Kubernetes: Context (optional)",
+      "hint": "Optional: context aus der kubeconfig; leer = current-context.",
+      "default": "",
+      "required": false,
+      "env_variable": "NETZ_K8S_CONTEXT"
+    },
+    {
+      "type": "boolean",
+      "label": "Kubernetes: TLS-Zertifikatspruefung abschalten",
+      "hint": "Nur bei selbstsigniertem API-Zertifikat ohne hinterlegte CA. ACHTUNG: nur im eigenen LAN (MITM-Risiko). Default aus; bevorzugt certificate-authority oder certificate-authority-data in der kubeconfig pflegen.",
+      "default": false,
+      "required": false,
+      "env_variable": "NETZ_K8S_INSECURE_TLS"
     },
     {
       "type": "boolean",

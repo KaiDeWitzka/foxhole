@@ -39,6 +39,10 @@ x-netz-env: &netz-env
   NETZ_PVE_TOKEN_ID: ${NETZ_PVE_TOKEN_ID:-}
   NETZ_PVE_TOKEN_SECRET: ${NETZ_PVE_TOKEN_SECRET:-}
   NETZ_PVE_INSECURE_TLS: ${NETZ_PVE_INSECURE_TLS:-false}
+  NETZ_K8S_ENABLED: ${NETZ_K8S_ENABLED:-false}
+  NETZ_K8S_KUBECONFIG: ${NETZ_K8S_KUBECONFIG:-}
+  NETZ_K8S_CONTEXT: ${NETZ_K8S_CONTEXT:-}
+  NETZ_K8S_INSECURE_TLS: ${NETZ_K8S_INSECURE_TLS:-false}
   NETZ_AUTH_ENABLED: ${NETZ_AUTH_ENABLED:-true}
   NETZ_AUTH_USER: ${NETZ_AUTH_USER:-admin}
   NETZ_AUTH_PASS: ${NETZ_AUTH_PASS:-}
@@ -68,7 +72,7 @@ x-netz-env: &netz-env
 
 services:
   netmap:
-    image: ghcr.io/kaidewitzka/fox_netmap:2.8.4@sha256:3d72e49d413478680c596a25321b67e4e905cca3c3f45e818bf6635f59536b5f
+    image: ghcr.io/kaidewitzka/fox_netmap:2.9.0@sha256:7355cea320246578217f85390314e5581e3c2f9d575d3b576e6d12419dc7faf9
     init: true # SIGTERM sauber an den Prozess weiterreichen
     restart: unless-stopped
     environment: *netz-env
@@ -85,7 +89,7 @@ services:
       internal_port: 8399
 
   netmap-scanner:
-    image: ghcr.io/kaidewitzka/fox_netmap:2.8.4@sha256:3d72e49d413478680c596a25321b67e4e905cca3c3f45e818bf6635f59536b5f
+    image: ghcr.io/kaidewitzka/fox_netmap:2.9.0@sha256:7355cea320246578217f85390314e5581e3c2f9d575d3b576e6d12419dc7faf9
     init: true
     restart: unless-stopped
     command: ["scanner"]
