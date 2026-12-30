@@ -25,10 +25,12 @@ führt bewusst keine Versionsliste, die wäre beim nächsten Bump sofort wieder 
   - `docker-compose.yml` — Docker-Setup (Runtipi `schema_version` 2, `x-runtipi`, Image als Digest-Pin `image:tag@sha256:…`)
   - `metadata/description.md`, `metadata/logo.jpg`
 - `__tests__/` — `bun test`: validiert alle Apps (`apps.test.ts`) plus Guards (`freshness.test.ts`,
-  `renovate.test.ts`, `workflows.test.ts`; Logik in `lib/freshness.ts`)
+  `renovate.test.ts`, `workflows.test.ts`, `dependabot.test.ts`; Logik in `lib/freshness.ts`)
 - `scripts/` — `update-config.ts` (Versions-Bump, siehe unten) + Host-Hilfsskripte (siehe Betrieb)
 - `config.js` — `allowedCommands` für Runtipi
 - `renovate.json` — Renovate aktualisiert Image-Tags/-Digests in `apps/*/docker-compose.yml` per Regex-Manager
+- `.github/dependabot.yml` — Dependabot schlägt GitHub-Action-Updates monatlich in einem gemeinsamen PR vor;
+  Renovate bleibt für Image-Updates zuständig
 - `.github/workflows/` — `test.yml` (Tests, `fetch-depth: 0` wegen git-History im Guard), `gitleaks.yml`
   (Secret-Scan der kompletten History), `renovate.yml`; CodeQL läuft zusätzlich als GitHub-Default-Scan
 - `docs/` — `runtipi-betrieb/` (Host-Troubleshooting) und `produktionsreife/` (KI-Workflow, siehe unten)
