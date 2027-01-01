@@ -5,6 +5,7 @@
 ## Funktionen
 
 - **Netzwerk-Scan:** ARP/NDP (IPv4 + IPv6), optional **TR-064** an der FRITZ!Box (Geräteliste, VPN-Clients, WAN-IP), optional **SNMP** (Switch-Ports, "Verbunden mit")
+- **FRITZ!Mesh-Details:** aktuelle und maximale RX/TX-Raten, RX/TX-Signalwerte in dBm, WLAN-Band und unterstützter Standard sowie Modell, Hersteller und Firmware der Mesh-Knoten; bewertete Repeater-Verbindungen zum aktuellen Elternknoten
 - **Kubernetes:** optionaler read-only Scan der API (Nodes, Pods, Services) über eine kubeconfig mit Bearer-Token; Pods erscheinen unter ihrem Node, beendete Pods werden übersprungen
 - **Karte & Tabelle:** Kategorie, IP, IPv6, MAC, Hostname, Hersteller (OUI), offene Ports, "Verbunden mit", VPN-Badge; Suche/Filter, Zoom, Klick-Details, Drag & Drop der Knoten
 - **Persistenz:** SQLite-Datenbank im Daten-Volume, zyklische Scans, Historie, Event-Log
