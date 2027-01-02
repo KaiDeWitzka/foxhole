@@ -5,11 +5,11 @@
 ## Funktionen
 
 - **Netzwerk-Scan:** ARP/NDP (IPv4 + IPv6), optional **TR-064** an der FRITZ!Box (Geräteliste, VPN-Clients, WAN-IP), optional **SNMP** (Switch-Ports, "Verbunden mit")
-- **FRITZ!Mesh-Details:** aktuelle und maximale RX/TX-Raten, RX/TX-Signalwerte in dBm, WLAN-Band und unterstützter Standard sowie Modell, Hersteller und Firmware der Mesh-Knoten; bewertete Repeater-Verbindungen zum aktuellen Elternknoten
+- **FRITZ!Mesh-Details:** letzte und maximale RX/TX-Raten mit Mesh-Datenstand, RX/TX-Signalwerte in dBm, WLAN-Band und unterstützter Standard sowie Modell, Hersteller und Firmware der Mesh-Knoten; bewertete Repeater-Verbindungen zum aktuellen Elternknoten
 - **Kubernetes:** optionaler read-only Scan der API (Nodes, Pods, Services) über eine kubeconfig mit Bearer-Token; Pods erscheinen unter ihrem Node, beendete Pods werden übersprungen
 - **Karte & Tabelle:** Kategorie, IP, IPv6, MAC, Hostname, Hersteller (OUI), offene Ports, "Verbunden mit", VPN-Badge; Suche/Filter, Zoom, Klick-Details, Drag & Drop der Knoten
 - **Persistenz:** SQLite-Datenbank im Daten-Volume, zyklische Scans, Historie, Event-Log
-- **Exporte:** JSON, CSV, PDF (Karte + Tabelle), Auto-Export, Standorte, Einbettungs-Tokens für externe Dashboards
+- **Exporte:** JSON (manuell als `YYYY-MM-DD_HH-MM-SS_netmap.json`), CSV, PDF (Karte + Tabelle), Auto-Export, Standorte, Einbettungs-Tokens für externe Dashboards
 - **Alarme:** neue Geräte per Webhook / Gotify / Ntfy; VPN-Geräte und Kubernetes-Pods lösen keinen Neugerät-Alarm aus
 - **Sicherheit:** optionaler Login (PBKDF2-Hash in der DB), Security-Header/CSP, Secrets nie per API im Klartext; Container läuft als **UID 10001, read_only, ohne Capabilities** (nur der Scanner bekommt `NET_RAW` für ping via setcap); `/docs` und `/openapi.json` sind abgeschaltet
 - **Datenschutz:** Online-OUI-Fallback default **aus** (MAC-Präfixe gingen sonst an Dritte); Löschfristen für Historie/Ereignisse/Geräte konfigurierbar
